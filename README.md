@@ -8,7 +8,7 @@
 
 **Architect:** Bijan Arianlou, MSEE  
 **Role:** Principal Solutions & Systems Architect  
-**Status:** Production Reference Architecture (v1.1)  
+**Status:** Reference Architecture & Simulation Framework (v1.1)  
 **Core Logic:** Hybrid Post-Quantum Key Encapsulation (ML-KEM/Kyber) + Deep Q-Network (DQN) Routing  
 
 ---
@@ -27,52 +27,3 @@ The routing agent evaluates cryptographic and performance feasibility using a ba
 
 ```math
 \text{ViabilityScore}_t = (w_1 \cdot \text{SecurityMargin}_t) - (w_2 \cdot \text{LatencyOverhead}_t) - (w_3 \cdot \text{PayloadOverhead}_t)
-```
-Weights $w_1, w_2, w_3$ adjust dynamically based on congestion indicators and endpoint telemetry.
-
----
-
-## 2. Multi-Runtime Architecture
-`SYPHER` uses a polyglot execution topology separating RL decision logic, enterprise integration, and low-latency safety controls:
-- **Python 3.10 — Adaptive Reinforcement Learning & KEM Core:** TensorFlow/Keras DQN policy model with Huber loss stabilization, experience replay, Gymnasium simulation for dynamic cipher parameter selection, and the `SypherKEM` DHKEM simulation harness.
-- **Java 17 — Enterprise Integration Gateway:** Spring Boot and Kafka stream consumers handling encrypted state vectors and telemetry metadata through non-blocking reactive pipelines (`CompletableFuture`).
-- **C++20 — Low-Latency Native Hardware Guard:** Zero-allocation, cache-line-aligned (64-byte) atomic ring buffers providing deterministic $O(1)$ memory residency and real-time operational guardrails.
-
----
-
-## 3. Protocol Handshake Sequence
-`SYPHER` establishes authenticated, forward-secure sessions using a hybrid KEM workflow matching `SypherKEM`:
-1. **Receiver Keypair Provisioning:** Provisions a 32-byte static receiving keypair (`generate_keypair()`).
-2. **Sender Ephemeral Key Generation & Encapsulation:** Generates a fresh ephemeral keypair per session and executes scalar-product key exchange against the receiver's public key (`encapsulate()`).
-3. **HKDF-SHA256 Transcript Binding:** Binds exchange parameters, nonces, and the emitted ciphertext (`shared_key + ciphertext`) into a unified 32-byte symmetric key (`info=b"sypher-pqc-kem"`).
-4. **AEAD Channel Encryption:** Encrypts payloads using `AES-256-GCM` with unique IVs and authenticated metadata.
-5. **Adaptive Policy Evaluation:** The DQN agent monitors RTT, throughput, and drop rates to adjust encapsulation strategy or key refresh intervals.
-
----
-
-## 4. Core Capabilities
-- **PQC Migration Readiness:** `ML-KEM / Kyber-768` interface architecture aligned with NIST FIPS 203 migration standards, backed by an `X25519` DHKEM baseline harness.
-- **Forward Secrecy & Ciphertext Binding:** Ephemeral sender keys with ciphertext-bound `HKDF-SHA256` derivation preventing ciphertext substitution.
-- **Adaptive Routing Decisions:** DQN policy adjusts cipher selection based on real-time network conditions.
-- **Replay Protection & Nonce Hygiene:** `AES-256-GCM` prevents replay attacks through authenticated headers.
-- **Hardware-Level Guardrails:** C++20 atomic modules enforce deterministic safety thresholds at L1/L2 cache speeds.
-
----
-
-## 5. Repository Architecture
-```text
-sypher-pqc-engine/
-├── .github/
-│   └── workflows/
-│       ├── polyglot_ci.yml         # Dual-runtime validation (Python, Java, C++20)
-│       └── security_audit.yml      # Static analysis, memory sanitizers, and linters
-├── src/
-│   ├── ml_engine/                  # Python DQN policy graphs, Gymnasium MDP & SypherKEM
-│   ├── java_gateway/               # Spring Boot Kafka ingestion and REST interfaces
-│   └── native_cpp/                 # C++20 lock-free ring buffers and circuit breakers
-├── tests/
-│   ├── test_kem_handshake.py       # PQC encapsulation, decapsulation & cryptographic validation
-│   └── test_cpp_ring_buffer.cpp    # Concurrency and cache-alignment unit checks
-├── Dockerfile                      # Multi-stage polyglot container build
-├── requirements.txt                # Pinned Python dependencies
-└── README.md                       # Architectural specification and documentation
