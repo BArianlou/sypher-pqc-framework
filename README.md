@@ -25,8 +25,9 @@ The architecture specifies a hybrid cryptographic protocol implemented in this r
 ### Cryptographic Viability Objective
 The routing agent evaluates cryptographic and performance feasibility using a balanced scoring function:
 
-$$\text{Viability\_Score}_t = (w_1 \cdot \text{Security\_Margin}_t) - (w_2 \cdot \text{Latency\_Overhead}_t) - (w_3 \cdot \text{Payload\_Overhead}_t)$$
-
+```math
+\text{ViabilityScore}_t = (w_1 \cdot \text{SecurityMargin}_t) - (w_2 \cdot \text{LatencyOverhead}_t) - (w_3 \cdot \text{PayloadOverhead}_t)
+```
 Weights $w_1, w_2, w_3$ adjust dynamically based on congestion indicators and endpoint telemetry.
 
 ---
