@@ -1,115 +1,74 @@
-# SYPHER: Post-Quantum Cryptographic Intelligence & Dynamic Routing Engine
+# Bijan Arianlou, MSEE
+**Principal Solutions & Systems Architect**  
+Agentic AI Control Planes (MCP / Security-Trimmed RAG) | Tier-0 Identity & Policy Governance | Multi-Cloud Architecture (Azure / AWS / GCP) | Distributed Data Systems (Spark / Kafka) | High-Performance Distributed Systems (Python / C++ / Java)
 
-[![Python 3.10](https://img.shields.io/badge/Python-3.10-blue.svg)](https://www.python.org/)
-[![C++20](https://img.shields.io/badge/C%2B%2B-20%20Standard-blue.svg)](https://en.cppreference.com/w/cpp/20)
-[![Java 17](https://img.shields.io/badge/Java-17%20LTS-orange.svg)](https://aws.amazon.com/corretto/)
-[![Post--Quantum](https://img.shields.io/badge/PQC-NIST%20FIPS%20203%20(ML--KEM)-green.svg)](https://csrc.nist.gov/pubs/fips/203/final)
-[![Kafka](https://img.shields.io/badge/Apache%20Kafka-Distributed%20Ingestion-black.svg)](https://kafka.apache.org/)
-
-**Architect:** Bijan Arianlou, MSEE  
-**Role:** Principal Solutions & Systems Architect  
-**Status:** Production Reference Architecture (v1.1)  
-**Core Logic:** Hybrid Post-Quantum Key Encapsulation (ML-KEM/Kyber) + Deep Q-Network (DQN) Routing  
+* **Education:** M.S. & B.S. in Electrical Engineering, Southern Illinois University at Carbondale
+* **Core Focus:** Enterprise AI Governance & Runtime Safety, Cloud Modernization, Distributed Streaming & Batch ETL Pipelines, Semantic Data Modeling, Deterministic AI Verification, and Post-Quantum Systems Security
+* **Engineering Standard:** Architectures documented below are supported by deterministic verification harnesses, explicit state-space invariants, and closed-loop validation appropriate to their scope.
 
 ---
 
-## 1. Architectural Intent
+## Enterprise Technical Stack
 
-**SYPHER** is a modular, reinforcement-driven cryptographic routing framework designed to secure distributed data transport against Harvest Now, Decrypt Later (HNDL) quantum threats. Instead of relying on static cipher negotiation, SYPHER uses an adaptive Deep Q-Network (DQN) policy to optimize cipher selection, encapsulation parameters, and routing behavior under changing network conditions such as packet variance, congestion, and distributed denial-of-service pressure.
+### Languages & Core Engineering
+* **Python:** PySpark, Pandas, NumPy, SciPy, PyTorch, TensorFlow, Keras, Scikit-learn, Gymnasium
+* **SQL & DAX:** Distributed Query Optimization, Power BI Enterprise Semantic Modeling, Star Schema Tuning
+* **Java & Scala:** Spring Boot Microservices, JNI Bridges, Distributed Spark Core & Streaming
+* **C++:** C++17/20, Zero-Allocation Cache-Aligned Memory Safety Bridges, High-Performance Systems & Control Loops
 
-The system implements a production hybrid cryptographic protocol:
-
-* **ML-KEM / Kyber-768 (NIST FIPS 203):** Lattice-based post-quantum key encapsulation mechanism (KEM).
-* **X25519 Hybridization:** Classical elliptic-curve Diffie-Hellman fallback providing dual-layer security guarantees.
-* **AES-256-GCM:** Authenticated Encryption with Associated Data (AEAD) for payload confidentiality and tamper-evidence.
-* **HKDF-SHA256:** Transcript-bound key derivation for secure symmetric key expansion.
-
-### Cryptographic Viability Objective
-
-The routing agent evaluates cryptographic and performance feasibility using a balanced scoring function:
-
-$$\text{ViabilityScore}_t = (w_1 \cdot \text{SecurityMargin}_t) - (w_2 \cdot \text{LatencyOverhead}_t) - (w_3 \cdot \text{PayloadOverhead}_t)$$
-
-Weights $w_1, w_2, w_3$ adjust dynamically based on congestion indicators and endpoint telemetry.
+### Data Platforms, Cloud & Infrastructure
+* **Agentic Identity, Control Planes & Observability:** OAuth 2.0, OIDC, Microsoft Entra ID, Cloud IAM, Model Context Protocol (MCP), Security-Trimmed Vector RAG, Reversible PII Vaulting, W3C OpenTelemetry Tracing, AI FinOps Circuit Breakers
+* **Distributed Data & Streaming:** Apache Spark, Apache Kafka, Delta Lake, Databricks, Snowflake, Real-Time API & WebSocket Ingestion
+* **Cloud & Container Orchestration:** Microsoft Azure (Container Apps, AKS, ADLS Gen2, Key Vault), AWS, GCP, Kubernetes, Docker, Terraform (IaC), GitHub Actions CI/CD
+* **Business Intelligence & Executive Telemetry:** Power BI, Enterprise Star Schema Governance, Executive Cockpit Dashboards
+* **MLOps & AI Governance:** Production Evaluation Pipelines, Multi-Agent Guardrails, MLflow, AWS SageMaker, Azure ML
+* **Security, Compliance & Controls:** SOC 2 / HIPAA / Federal Audit Guardrails, NIST Post-Quantum Cryptography (PQC), Industrial Control Systems (ICS)
 
 ---
 
-## 2. Multi-Runtime Architecture
+## Enterprise Identity, Governance & Execution Control Planes
+> *Identity establishes trust. Authorization governs authority. Policy enforces boundaries. Observability validates outcomes.*
 
-SYPHER uses a polyglot execution topology to separate RL decision logic, enterprise integration, and low-latency safety controls:
+### TALOS: Unified Data Governance, Security-Trimmed RAG & Multi-Cloud Control Plane
+Headless governance kernel and medallion data platform uniting internal users, partner systems, REST/XML APIs, and Dual-MCP AI agents under a single OAuth 2.0-protected identity, entitlement, and policy enforcement model.
+* Enforces strict plane isolation (internal vs. partner/agent access), versioned policy lifecycles (`draft -> review -> approved`) on Delta Lake with immutable audit logs, pre-retrieval security-trimmed vector RAG, and a 3-hop Enterprise Digital Twin dependency graph for blast-radius analysis.
+* Packages as a single container image deploying identically across Microsoft Azure (Entra ID, Key Vault, ADLS Gen2), AWS, and Google Cloud.
+* **Status:** Proprietary architecture · Architectural Paper Published on LinkedIn · Verification Suite Passed (`114/114` Assertions).
 
-* **Python 3.10 — Adaptive Reinforcement Learning Core:**  
-  TensorFlow/Keras DQN policy model with Huber loss stabilization, experience replay, and Gymnasium-based simulation for dynamic cipher parameter selection.
+### SYPHER X: Post-Quantum Cryptographic Trust & Runtime AI Containment Control Plane
+Identity, trust, cryptographic agility, and AI containment control plane built for post-quantum resilience, delegated trust relationships, runtime policy enforcement, and autonomous containment of machine-speed agent threats.
+* Establishes cryptographic identity, delegation trust chains, and policy-backed authority boundaries across human and autonomous agent actors.
+* Enforces hybrid classical and NIST post-quantum cryptographic identity (`ML-KEM`, `ML-DSA`, `SLH-DSA`), live Cryptographic Bill of Materials (CBOM) blast-radius tracking, zero-trust MCP tool-schema pinning, and six-step autonomous containment across Azure, AWS, and GCP.
+* **Status:** Proprietary architecture (Private release) · Verification Suite Passed (`195/195` Assertions, Verified AWS/Azure/GCP IaC Parity) · Architectural brief available upon request.
 
-* **Java 17 — Enterprise Integration Gateway:**  
-  Spring Boot & Kafka stream consumers handling encrypted state vectors and telemetry metadata through non-blocking reactive pipelines (CompletableFuture).
-
-* **C++20 — Low-Latency Native Hardware Guard:**  
-  Zero-allocation, cache-line-aligned (64-byte) atomic ring buffers providing deterministic O(1) memory residency and real-time operational guardrails.
-
----
-
-## 3. Protocol Handshake Sequence
-
-SYPHER establishes authenticated, forward-secure sessions using an optimized hybrid KEM workflow:
-
-1. **Ephemeral Key Generation:**  
-   Generates ephemeral post-quantum (ML-KEM / Kyber-768) and classical (X25519) keypairs per session.
-
-2. **Hybrid Encapsulation:**  
-   Encapsulates the shared secret, producing ciphertext tokens and public material.
-
-3. **HKDF-SHA256 Transcript Binding:**  
-   Binds exchange parameters, nonces, and identities into a unified symmetric key.
-
-4. **AEAD Encryption:**  
-   Encrypts payloads using AES-256-GCM with unique IVs and authenticated metadata.
-
-5. **Adaptive Policy Evaluation:**  
-   The DQN agent monitors RTT, throughput, and drop rates to adjust encapsulation strategy or key refresh intervals.
+### ARGUS: Enterprise AI Execution, Reliability & FinOps Runtime
+Execution backend and runtime safety control plane governing multi-step autonomous workflows through a deterministic lifecycle state machine, checkpointed durable saga rollbacks, human-in-the-loop (HITL) delegation and pre-commit Business Authority gates, and Kafka/CDC streaming feature parity.
+* Enforces a mandatory 5-stage ingress gateway with reversible PII vaulting, hard USD/token FinOps circuit breakers, tenant-isolated semantic caching, W3C OpenTelemetry causal tracing, and automated Chaos SRE recovery drills across Docker, Kubernetes (HPA), Terraform, and GitHub Actions CI/CD.
+* **Status:** Proprietary architecture · Architectural Paper Published on LinkedIn · Verification Suite Passed (`137/137` Assertions, `5/5` Chaos Drills).
 
 ---
 
-## 4. Core Capabilities
+## Open-Source Reference Architectures (Public Repositories)
 
-* **Quantum Resistance:** ML-KEM (Kyber-768) lattice-based key encapsulation aligned with modern PQC migration standards.
-* **Forward Secrecy:** Ephemeral session keys with transcript-bound derivation.
-* **Adaptive Routing Decisions:** DQN policy adjusts cipher selection based on real-time network conditions.
-* **Replay Protection & Nonce Hygiene:** AES-256-GCM prevents replay attacks through authenticated headers.
-* **Hardware-Level Guardrails:** C++20 atomic modules enforce deterministic safety thresholds at L1/L2 cache speeds.
+### CHRONOS: Distributed RL & Dynamic Policy Engine
+Distributed reinforcement learning and temporal execution framework. Uses PySpark feature extraction, Kafka streaming, and policy optimization to govern state-space boundaries, telemetry drift, and low-latency automated retraining with deterministic failover gates.
+* **Status:** Public reference framework · White Paper Released · Open-Source Repository (`chronos-rl-liquidity`).
+
+### SYPHER: Post-Quantum Cryptographic Migration & Hybrid KEM Framework
+Post-quantum cryptographic reference architecture and simulation framework combining Hybrid Key Exchange (**ML-KEM / Kyber-768, X25519, AES-256-GCM**) with adaptive DQN routing and deterministic enterprise security guardrails for evaluating PQC latency, payload size, and SLA tradeoffs.
+* **Status:** Public reference framework & simulation harness · White Paper Released · Open-Source Repository (`sypher-pqc-framework`).
 
 ---
 
-## 5. Repository Architecture
+## Live-Tested Proprietary Engines (Private Deployment)
+These systems are versioned and live-tested against real-world telemetry feeds as an integrated, multi-tier stochastic simulation and decision ecosystem:
 
-```text
-sypher-pqc-engine/
-├── .github/
-│   └── workflows/
-│       ├── polyglot_ci.yml         # Dual-runtime validation (Python, Java, C++20)
-│       └── security_audit.yml      # Static analysis, memory sanitizers, and linters
-├── src/
-│   ├── ml_engine/                  # Python DQN policy graphs and Gymnasium MDP
-│   ├── java_gateway/               # Spring Boot Kafka ingestion and REST interfaces
-│   └── native_cpp/                 # C++20 lock-free ring buffers and circuit breakers
-├── tests/
-│   ├── test_kem_handshake.py       # PQC encapsulation and cryptographic validation
-│   └── test_cpp_ring_buffer.cpp    # Concurrency and cache-alignment unit checks
-├── Dockerfile                      # Multi-stage polyglot container build
-├── requirements.txt                # Pinned Python dependencies
-└── README.md                       # Architectural specification and documentation
-```
-## 6. Implementation & Compliance Notice
-This repository contains the Reference Architecture, multi-runtime integration wrappers, and simulation environments. Production deployment requires:
+### MASSIF: Unified Multi-Layer State Propagation Architecture
+Master simulation pipeline integrating `QUANTA`, `FLUX 2.0`, `VANTAGE 2.0`, and `APEX` into a closed-loop, 6-tier execution engine (from Layer 0 Telemetry Pre-Processing and API Ledger Sync through Layer 5 MLE Calibration).
+* **Live Telemetry Engine:** Powers the `MASSIF v14.0` Knockout Engine, ingesting live telemetry and executing 100,000-iteration Bivariate Poisson Monte Carlo simulations across a 12-vector physics pipeline with Bayesian variance dampening, availability indexing, and automated tail-risk clamping.
 
-* Formal cryptographic boundary audits
-
-* Validated Hardware Security Module (HSM) key roots
-
-* Organization-specific governance compliance
-
-For enterprise integration manifests, native C++ bindings, or distributed deployment specifications:
-
-Architect: Bijan Arianlou, MSEE
-
-Role: Principal Solutions & Systems Architect
+#### The 4 Core Sub-Engines Integrated Within MASSIF
+* **QUANTA (Latent Baseline & Self-Optimizing MLE Core):** Ingests live telemetry and uses `scipy.optimize` (`L-BFGS-B`) Maximum Likelihood Estimation to derive real-time performance baselines and friction coefficients, with automated drift detection against historical priors.
+* **FLUX 2.0 (Micro-Kinetics & Entropic Degradation Engine):** Recursive state machine modeling real-time efficiency decay, path dependency, momentum tilt, and bottleneck cascades under active operational load.
+* **VANTAGE 2.0 (Macro Regime & Systemic Risk Compass):** Models macro-system stability along Liquidity, Volatility, and Systemic Risk axes to quantify cascade probabilities and regime shifts in real time.
+* **APEX (Multi-Spectrum Intelligence & Executive Glass-Box Terminal):** High-frequency orchestration and decision-support layer (`M9–M10` architecture) synthesizing multi-engine outputs into a dynamically weighted Composite Conviction Score (`CCS`) with full Glass-Box traceback directly to raw execution logs.
